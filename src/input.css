@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-espresso text-ivory font-sans antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-gold-light ring-offset-2 ring-offset-espresso; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-full px-7 py-3 text-base font-semibold
+           transition duration-300 ease-out active:scale-95;
+  }
+  .btn-gold {
+    @apply bg-gold text-espresso shadow-lg shadow-gold/10 hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-gold/30;
+  }
+  .btn-ghost {
+    @apply border border-gold/60 text-gold-light hover:-translate-y-0.5 hover:border-gold-light hover:bg-gold/10;
+  }
+  .nav-link {
+    @apply relative inline-flex min-h-[44px] items-center px-1 text-sand transition-colors duration-300 hover:text-gold-light;
+  }
+  .nav-link::after {
+    content: ""; @apply absolute bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-300;
+  }
+  .nav-link:hover::after, .nav-link:focus-visible::after { @apply scale-x-100; }
+  .skip-link {
+    @apply absolute left-4 top-4 z-[100] -translate-y-24 rounded-full bg-gold px-5 py-3 font-semibold text-espresso focus:translate-y-0;
+  }
+  .hero-glow {
+    background:
+      radial-gradient(60rem 30rem at 75% 10%, rgba(201,164,92,.18), transparent 60%),
+      radial-gradient(40rem 25rem at 10% 90%, rgba(201,164,92,.08), transparent 60%),
+      linear-gradient(180deg, #17110e 0%, #221a16 100%);
+  }
+  .rise { animation: rise .9s ease-out both; }
+  .rise-2 { animation-delay: .15s; }
+  .rise-3 { animation-delay: .3s; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@layer components {
+  .section { @apply px-5 py-24; }
+  .eyebrow { @apply font-serif text-lg italic text-gold; }
+  .card {
+    @apply rounded-2xl border border-gold/20 bg-charcoal p-7 transition duration-300 ease-out
+           hover:-translate-y-1 hover:border-gold/60 hover:shadow-xl hover:shadow-gold/10;
+  }
+  .tab {
+    @apply min-h-[44px] rounded-full border border-gold/40 px-5 py-2 text-sand transition duration-300
+           hover:border-gold-light hover:text-gold-light active:scale-95;
+  }
+  .tab[aria-selected="true"] { @apply border-gold bg-gold font-semibold text-espresso hover:text-espresso; }
+  .menu-item { @apply flex items-baseline gap-3 border-b border-gold/15 py-4 transition-colors duration-300 hover:bg-gold/5; }
+}
+
+@layer components {
+  .field {
+    @apply mt-2 min-h-[48px] w-full rounded-xl border border-gold/40 bg-espresso px-4 py-3 text-ivory transition duration-300 hover:border-gold-light;
+    color-scheme: dark;
+  }
+  .field[aria-invalid="true"] { @apply border-rose-400; }
+  .field-error { @apply mt-1 min-h-[1.25rem] text-sm text-rose-300; }
+}
