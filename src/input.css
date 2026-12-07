@@ -70,3 +70,8 @@
   .field[aria-invalid="true"] { @apply border-rose-400; }
   .field-error { @apply mt-1 min-h-[1.25rem] text-sm text-rose-300; }
 }
+
+/* Skip layout/paint work for sections that are off-screen until they are near the viewport */
+@layer components {
+  .section, footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+}

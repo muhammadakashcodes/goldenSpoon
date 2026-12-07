@@ -14,7 +14,7 @@ sitemap.xml, robots.txt
 ```
 
 ## Run
-Open `index.html`. No build needed. To change styles: `npm install`, then `npm run build` (or `npm run watch`).
+Open `index.html`. No build needed. To change styles or markup classes: `npm install`, then `npm run build`. It compiles Tailwind and inlines the CSS into `index.html` (no render-blocking stylesheet).
 
 ## Replace before publishing
 - Address, map coordinates (30.1575, 71.5249) and the directions link

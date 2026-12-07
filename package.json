@@ -4,7 +4,7 @@
   "private": true,
   "description": "Golden Spoon restaurant website redesign (case study)",
   "scripts": {
-    "build": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify && node scripts/inline-css.js",
     "watch": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch"
   },
   "devDependencies": {
